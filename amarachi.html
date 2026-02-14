@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Amarachi ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199,#ff0844);
+  background-size:400% 400%;
+  animation: gradient 12s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.card{
+  background:rgba(0,0,0,0.35);
+  backdrop-filter: blur(15px);
+  padding:30px;
+  border-radius:25px;
+  width:90%;
+  max-width:420px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+  animation:fadeIn 2s ease forwards;
+  z-index:2;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  font-size:24px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:15px;
+  opacity:0.9;
+  margin-bottom:20px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff2e63;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+#loveText{
+  margin-top:20px;
+  font-size:16px;
+  min-height:120px;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-110vh); opacity:0;}
+}
+
+/* VIDEO MODAL */
+.modal{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.4s ease;
+}
+
+.modal.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal-content{
+  width:90%;
+  max-width:420px;
+  border-radius:20px;
+  overflow:hidden;
+  animation:zoomIn 0.5s ease;
+}
+
+@keyframes zoomIn{
+  from{transform:scale(0.7);}
+  to{transform:scale(1);}
+}
+
+video{
+  width:100%;
+  display:block;
+}
+
+.close-btn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:white;
+  color:#ff2e63;
+  border:none;
+  padding:8px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <div class="subtitle">For Amarachi, my peace, my comfort, my peculiar grace(I can still taste the cringe babe)</div>
+  <button onclick="startLove()">Tap to Open My Heart 💌</button>
+  <div id="loveText"></div>
+</div>
+
+<!-- VIDEO POPUP -->
+<div class="modal" id="videoModal">
+  <button class="close-btn" onclick="closeModal()">Close</button>
+  <div class="modal-content">
+    <video id="loveVideo" controls>
+      <source src="Darling.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+const message = 
+"Omo babe… you make me feel safe in a way I can’t even explain. " +
+"You don’t make me perform for your love you give it gently, freely, warmly and that alone makes you precious to me. " +
+"You are my calm in a loud world. My comfort on heavy days. " +
+"I might not be able to give you everything right now, but I promise i will, this is not a fairytale,it’s just the beginning of something really real. " +
+"I love you fully. Completely. Always and Forever ❤️";
+
+let i = 0;
+
+function startLove(){
+  document.getElementById("videoModal").classList.add("active");
+  document.getElementById("loveVideo").play();
+  typeWriter();
+}
+
+function typeWriter(){
+  if(i < message.length){
+    document.getElementById("loveText").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 35);
+  }
+}
+
+function closeModal(){
+  document.getElementById("videoModal").classList.remove("active");
+  document.getElementById("loveVideo").pause();
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,600);
+</script>
+
+</body>
+</html>
